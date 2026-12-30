@@ -1,0 +1,30 @@
+#!/bin/sh
+# armOS VNC sunucusu — masaustune uzaktan (VNC istemcisiyle) baglanmayi saglar
+# Kullanim: armos-vnc [geometri] [derinlik]     ornek: armos-vnc 1280x800 24
+# Varsayilan: armOS panelindeki ekran cozunurlugu (yoksa 1024x768), 24 bit
+export DISPLAY=:1
+GEOM="${1:-1024x768}"
+DEPTH="${2:-24}"
+LOG=/tmp/armos-logs/vnc.log
+mkdir -p /tmp/armos-logs /tmp/.X11-unix
+chmod 1777 /tmp/.X11-unix
+
+# Eski VNC oturumu varsa kapat
+pkill -f "Xvnc :1" 2>/dev/null
+pkill -f "armos-session" 2>/dev/null
+sleep 0.5
+
+# Xvnc: kendi X sunucusunu acar (pam olmadan, sifresiz — yerel kullanim icin)
+Xvnc :1 -geometry "$GEOM" -depth "$DEPTH" -rfbport 5901 -localhost=0 -SecurityTypes None -AlwaysShared -desktop armOS >"$LOG" 2>&1 &
+i=0
+while [ $i -lt 40 ]; do
+    [ -S /tmp/.X11-unix/X1 ] && break
+    sleep 0.25
+    i=$((i + 1))
+done
+if [ ! -S /tmp/.X11-unix/X1 ]; then
+    echo "armOS VNC: X sunucusu baslatilamadi ($LOG)" >&2
+    exit 1
+fi
+echo "armOS VNC hazir: vnc://<cihaz-ip>:5901  ($GEOM, $DEPTH bit)"
+exec /usr/bin/armos-session

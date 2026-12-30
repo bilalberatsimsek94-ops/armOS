@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<JWM>
+    <IconPath>/usr/share/armos/icons</IconPath>
+
+    <RootMenu onroot="3" height="38" labeled="false" iconSize="24">
+        <Program icon="armos-files" label="Dosya Yöneticisi">armos-files</Program>
+        <Program icon="armos-web" label="Web Tarayıcısı">armos-web</Program>
+        <Program icon="armos-terminal" label="Terminal">armos-terminal</Program>
+        <Separator/>
+        <Program icon="armos-edit" label="Metin Düzenleyici">armos-edit</Program>
+        <Program icon="armos-calc" label="Hesap Makinesi">armos-calc</Program>
+        <Program icon="armos-image" label="Resim Görüntüleyici">armos-image</Program>
+        <Program icon="armos-sysmon" label="Sistem İzleyici">armos-sysmon</Program>
+        <Separator/>
+        <Menu icon="armos-info" label="Uygulamalar">
+            <Program label="Dosya Yöneticisi (PCManFM)">pcmanfm /root</Program>
+            <Program label="Web Tarayıcısı (NetSurf)">netsurf</Program>
+            <Program label="Terminal (xterm)">armos-terminal</Program>
+            <Program label="Metin Düzenleyici (Mousepad)">mousepad</Program>
+            <Program label="Hesap Makinesi (Galculator)">galculator</Program>
+            <Program label="Resim Görüntüleyici (GPicView)">gpicview</Program>
+            <Program label="Sistem İzleyici (htop)">armos-sysmon</Program>
+            <Program label="Süreç Listesi">armos-ps</Program>
+        </Menu>
+        <Menu icon="armos-power" label="Sistem">
+            <Program label="armOS Hakkında">armos-info</Program>
+            <Program label="Ekran Görüntüsü Al">armos-screenshot</Program>
+            <Program label="Masaüstünü Yeniden Başlat">armos-restart-desktop</Program>
+            <Separator/>
+            <Program label="Yeniden Başlat">reboot</Program>
+            <Program label="Kapat">poweroff</Program>
+            <Restart label="Pencere Yöneticisini Yenile"/>
+            <Exit label="X Oturumunu Kapat">exit</Exit>
+        </Menu>
+        <Separator/>
+        <Program icon="armos-power" label="Güç Menüsü...">armos-kapat</Program>
+    </RootMenu>
+
+    <WindowStyle decorations="flat">
+        <Font>DejaVu Sans:bold:9</Font>
+        <Width>4</Width>
+        <Height>32</Height>
+        <Corner>0</Corner>
+        <Foreground>#e8f4fa</Foreground>
+        <Background>#123246</Background>
+        <Outline>#0a1b28</Outline>
+        <Opacity>1.00</Opacity>
+        <Active>
+            <Foreground>#ffffff</Foreground>
+            <Background>#12897f</Background>
+            <Outline>#0c5e57</Outline>
+            <Opacity>0.98</Opacity>
+        </Active>
+    </WindowStyle>
+
+    <Tray x="0" y="-1" autohide="off" height="0"/>
+
+    <TaskListStyle>
+        <Font>DejaVu Sans:bold:9</Font>
+        <Foreground>#10202c</Foreground>
+        <Background>#12897f</Background>
+        <Outline>#0c5e57</Outline>
+        <Active>
+            <Foreground>#10202c</Foreground>
+            <Background>#1aa89c</Background>
+            <Outline>#0c5e57</Outline>
+        </Active>
+    </TaskListStyle>
+
+    <TrayStyle>
+        <Font>DejaVu Sans:bold:9</Font>
+        <Foreground>#e8f4fa</Foreground>
+        <Background>#0b2233</Background>
+        <Outline>#0a1b28</Outline>
+        <Opacity>1.00</Opacity>
+    </TrayStyle>
+<MenuStyle decorations="flat">
+        <Font>DejaVu Sans:bold:9</Font>
+        <Foreground>#e8f4fa</Foreground>
+        <Background>#0e2a3d</Background>
+        <Outline>#12897f</Outline>
+        <Active>
+            <Foreground>#ffffff</Foreground>
+            <Background>#12897f</Background>
+            <Outline>#0c5e57</Outline>
+        </Active>
+        <Opacity>0.97</Opacity>
+    </MenuStyle>
+
+    <FocusModel>click</FocusModel>
+    <SnapMode distance="12">border</SnapMode>
+    <MoveMode>opaque</MoveMode>
+    <ResizeMode>opaque</ResizeMode>
+    <Desktops width="1" height="1"/>
+    <DoubleClickSpeed>300</DoubleClickSpeed>
+    <DoubleClickDelta>4</DoubleClickDelta>
+
+    <Group>
+        <Class>XTerm</Class>
+        <Option>icon:armos-terminal</Option>
+    </Group>
+    <Group>
+        <Class>Pcmanfm</Class>
+        <Option>icon:armos-files</Option>
+    </Group>
+    <Group>
+        <Class>NetSurf</Class>
+        <Option>icon:armos-web</Option>
+    </Group>
+    <Group>
+        <Class>Mousepad</Class>
+        <Option>icon:armos-edit</Option>
+    </Group>
+    <Group>
+        <Class>Galculator</Class>
+        <Option>icon:armos-calc</Option>
+    </Group>
+</JWM>

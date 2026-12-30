@@ -1,0 +1,61 @@
+#!/bin/sh
+# armOS masaustu oturumu: panel + masaustu kabugu (Tk) + pencere yoneticisi (JWM)
+export DISPLAY="${DISPLAY:-:0}"
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
+export XDG_RUNTIME_DIR=/tmp/armos-runtime
+export HOME=/root
+mkdir -p "$XDG_RUNTIME_DIR" /root/.config /tmp/armos-logs
+chmod 700 "$XDG_RUNTIME_DIR" 2>/dev/null
+
+# X kaynaklari (xterm renkleri vb.)
+if [ -f /usr/share/armos/Xresources ]; then
+    xrdb -merge /usr/share/armos/Xresources 2>/dev/null
+fi
+
+# Xorg'un aygitlari (libinput) tanimasi icin kis bir bekleme
+i=0
+while [ $i -lt 10 ] && ! xdpyinfo >/dev/null 2>&1; do
+    sleep 0.3
+    i=$((i + 1))
+done
+sleep 0.5
+
+# Ekran koruyucu / enerji yonetimi kapali (dokunmatikte ekran kararmasin)
+xset s off 2>/dev/null
+xset -dpms 2>/dev/null
+xset s noblank 2>/dev/null
+
+# D-Bus oturum veriyolu (varsa)
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ] && command -v dbus-launch >/dev/null 2>&1; then
+    eval "$(dbus-launch --sh-syntax 2>/dev/null)"
+fi
+
+# Eski oturum artiklari
+pkill -x tint2 2>/dev/null
+pkill -f "armos/desktop.py" 2>/dev/null
+sleep 0.3
+
+# Alt panel
+if command -v tint2 >/dev/null 2>&1; then
+    tint2 -c /usr/share/armos/tint2rc >/tmp/armos-logs/tint2.log 2>&1 &
+    sleep 0.5
+fi
+
+# Masaustu kabugu: duvar kagidi + simgeler + sag tik menusu (Tk)
+if command -v python3 >/dev/null 2>&1; then
+    python3 /usr/share/armos/desktop.py >/tmp/armos-logs/desktop.log 2>&1 &
+fi
+# yedek duvar kagidi (Tk calismazsa)
+if command -v feh >/dev/null 2>&1; then
+    feh --bg-fill /usr/share/armos/wallpaper.png >/dev/null 2>&1
+fi
+
+# Pencere yoneticisi (on planda)
+jwm >/tmp/armos-logs/jwm.log 2>&1
+RC=$?
+
+# JWM kapandi: oturumu temizle
+pkill -x tint2 2>/dev/null
+pkill -f "armos/desktop.py" 2>/dev/null
+exit $RC

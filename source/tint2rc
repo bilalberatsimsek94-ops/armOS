@@ -1,0 +1,112 @@
+# armOS panel yapilandirmasi (tint2)
+
+# ---------- Arka planlar ----------
+rounded = 0
+border_width = 0
+background_color = #0b2233 94
+border_color = #0b2233 100
+
+rounded = 0
+border_width = 0
+background_color = #12897f 100
+border_color = #12897f 100
+
+rounded = 6
+border_width = 1
+background_color = #123246 100
+border_color = #1c4a62 100
+border_sides = TBLR
+
+rounded = 0
+border_width = 0
+background_color = #000000 0
+border_color = #000000 0
+
+# ---------- Panel ----------
+panel_monitor = all
+panel_position = bottom center horizontal
+panel_items = LT:S
+panel_size = 100% 44
+panel_margin = 0 0
+panel_padding = 6 5 6
+panel_dock = 0
+panel_pinned = 1
+panel_layer = top
+panel_background_id = 1
+
+# ---------- Baslatici ----------
+launcher_padding = 0 0 6
+launcher_background_id = 0
+launcher_icon_size = 32
+launcher_icon_theme = armos
+launcher_item_app = /usr/share/applications/armos-menu.desktop
+launcher_item_app = /usr/share/applications/armos-files.desktop
+launcher_item_app = /usr/share/applications/armos-web.desktop
+launcher_item_app = /usr/share/applications/armos-terminal.desktop
+launcher_item_app = /usr/share/applications/armos-calc.desktop
+launcher_item_app = /usr/share/applications/armos-kapat.desktop
+
+# ---------- Gorev cubugu ----------
+taskbar_mode = single_desktop
+taskbar_padding = 2 0 2
+taskbar_background_id = 0
+taskbar_active_background_id = 0
+taskbar_name = 0
+taskbar_name_background_id = 0
+taskbar_name_active_background_id = 0
+taskbar_name_font = DejaVu Sans Bold 9
+taskbar_name_font_color = #d8e6ee 100
+taskbar_name_active_font_color = #ffffff 100
+taskbar_distribute_size = 1
+taskbar_align = left
+taskbar_sort_order = none
+task_style_id = 2
+task_iconified_style_id = 2
+task_icon_asb = 100 0 0
+task_active_icon_asb = 100 0 0
+task_iconified_icon_asb = 100 -40 -10
+task_text = 1
+task_centered = 1
+task_maximum_size = 200 34
+task_padding = 8 4 8 4
+task_font = DejaVu Sans 9
+task_font_color = #cfe0ea 100
+task_active_font_color = #ffffff 100
+task_iconified_font_color = #8fa6b5 100
+task_urgent_font_color = #ffffff 100
+task_scroll = 1
+task_background_id = 3
+task_active_background_id = 2
+task_urgent_background_id = 2
+task_iconified_background_id = 3
+
+# ---------- Sistem tepsisi ----------
+systray_padding = 4 0 4
+systray_background_id = 0
+systray_sort = ascending
+systray_icon_size = 22
+systray_icon_asb = 100 0 0
+systray_monitor = 1
+systray_name = systray
+
+# ---------- Saat ----------
+time1_format = %H:%M
+time1_font = DejaVu Sans Bold 11
+time2_format = %d.%m.%Y
+time2_font = DejaVu Sans 8
+clock_font_color = #e8f4fa 100
+clock_padding = 10 0
+clock_background_id = 1
+clock_tooltip = armOS saati
+clock_tooltip_timeout = 10
+clock_timezone = Europe/Istanbul
+
+# ---------- Fare ----------
+mouse_effects = 0
+mouse_hover_icon_asb = 100 0 0
+mouse_pressed_icon_asb = 100 0 0
+
+# ---------- Araclar ----------
+separator_style = empty
+execp_icon_w = 0
+execp_icon_h = 0

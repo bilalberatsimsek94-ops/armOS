@@ -1,0 +1,45 @@
+#!/bin/sh
+# armOS grafik oturum baslatici (startx/xauth yerine dogrudan xinit + Xorg)
+# Tek oturum kilidi, DRM aygitinin hazir olmasini bekleme ve bayat kilit temizligi icerir.
+export HOME=/root
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
+LOG=/tmp/armos-logs
+mkdir -p "$LOG" /tmp/.X11-unix
+chmod 1777 /tmp/.X11-unix
+
+# yalnizca bir oturum calissin
+exec 9>/tmp/armos-xstart.lock
+flock -n 9 || exit 0
+
+# Onceki oturumdan kalan bayat kilitler (Xorg calismiyorsa)
+if ! pgrep -x Xorg >/dev/null 2>&1; then
+    rm -f /tmp/.X0-lock /tmp/.X11-unix/X0 2>/dev/null
+fi
+
+# Grafik aygitinin (virtio-gpu -> /dev/dri/card0 veya fbdev -> /dev/fb0) hazir olmasini bekle
+i=0
+while [ $i -lt 60 ]; do
+    [ -e /dev/dri/card0 ] && break
+    [ -e /dev/fb0 ] && break
+    sleep 0.5
+    i=$((i + 1))
+done
+# Giris aygitlarini udev'e yeniden bildir (klavye/fare veritabani kayitlari olmadan
+# Xorg libinput aygitlari gormez; acilista bazen islenmedikleri icin burada tetiklenir)
+udevadm trigger --action=add --subsystem-match=input >/dev/null 2>&1
+udevadm settle >/dev/null 2>&1
+sleep 0.5
+
+# xterm renkleri vb. icin kaynaklar
+DISPLAY=:0 xrdb -merge /usr/share/armos/Xresources >/dev/null 2>&1 || true
+
+# xinit: Xorg'u dogrudan baslatir, .xinitrc -> armos-session
+xinit /root/.xinitrc -- /usr/libexec/Xorg :0 -nolisten tcp -keeptty vt1 >"$LOG/xinit.log" 2>&1
+RC=$?
+
+# Oturum kapaninca temizlik; tty1'de getty yeniden baslatir
+pkill -x tint2 2>/dev/null
+pkill -f "armos/desktop.py" 2>/dev/null
+rm -f /tmp/.X0-lock 2>/dev/null
+exit $RC

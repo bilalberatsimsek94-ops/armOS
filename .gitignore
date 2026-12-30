@@ -1,0 +1,17 @@
+# ── Büyük ikili dosyalar (GitHub Releases üzerinden dağıtılır, git geçmişine girmez) ──
+dist/*.apk
+dist/*.idsig
+dist/*.qcow2
+dist/*.raw.gz
+dist/*.gz
+dist/*.iso
+apk/assets/
+apk/build/
+
+# ── Yerel araçlar / derleme artıkları ──
+*.pyc
+__pycache__/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
