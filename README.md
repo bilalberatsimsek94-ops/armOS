@@ -128,7 +128,7 @@ armOS/
 │  ├─ res/                   ← simgeler, tema
 │  ├─ assets/                ← APK'ya gömülen ikili dosyalar (build çıktısı)
 │  ├─ build_apk.py           ← Gradle'sız derleyici (aapt2 + javac + d8 + apksigner)
-│  └─ armos.keystore         ← imzalama anahtarı (parola: armos123)
+│  └─ armos.keystore         ← imzalama anahtarı (güvenlik nedeniyle depoya eklenmez; yoksa build_apk.py otomatik üretir)
 ├─ kernel/                   ← vmlinuz-virt, initramfs-armos.gz
 ├─ source/                   ← masaüstü kabuğu (desktop.py) ve tema dosyaları
 ├─ docs/screenshots/         ← ekran görüntüleri

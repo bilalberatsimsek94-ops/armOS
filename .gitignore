@@ -8,6 +8,9 @@ dist/*.iso
 apk/assets/
 apk/build/
 
+# ── İmzalama anahtarı (depoya asla eklenmez) ──
+apk/armos.keystore
+
 # ── Yerel araçlar / derleme artıkları ──
 *.pyc
 __pycache__/
